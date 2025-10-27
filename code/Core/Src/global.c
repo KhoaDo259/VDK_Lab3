@@ -1,0 +1,14 @@
+/*
+ * global.c
+ *
+ *  Created on: Oct 27, 2025
+ *      Author: DoDo
+ */
+
+#include "global.h"
+
+int time_duration_red = 5;
+int time_duration_yellow = 2;
+int time_duration_green = 3;
+
+int seven_seg_buffer[4] = {0, 0, 0, 0};
