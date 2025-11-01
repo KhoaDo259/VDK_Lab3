@@ -8,29 +8,29 @@
 #include "7_segment.h"
 #include "global.h"
 
-const uint8_t segmentCode[10] = {
-    0x3F, // 0
-    0x06, // 1
-    0x5B, // 2
-    0x4F, // 3
-    0x66, // 4
-    0x6D, // 5
-    0x7D, // 6
-    0x07, // 7
-    0x7F, // 8
-    0x6F  // 9
+static const uint32_t segmentMap[10][7] = {
+    // a,b,c,d,e,f,g
+    {0,0,0,0,0,0,1}, // 0
+    {1,0,0,1,1,1,1}, // 1
+    {0,0,1,0,0,1,0}, // 2
+    {0,0,0,0,1,1,0}, // 3
+    {1,0,0,1,1,0,0}, // 4
+    {0,1,0,0,1,0,0}, // 5
+    {0,1,0,0,0,0,0}, // 6
+    {0,0,0,1,1,1,1}, // 7
+    {0,0,0,0,0,0,0}, // 8
+    {0,0,0,0,1,0,0}  // 9
 };
 
 static void display7SEG(int num) {
-    uint8_t code = segmentCode[num % 10];
+    GPIO_TypeDef* ports[7] = {a_GPIO_Port, b_GPIO_Port, c_GPIO_Port,
+    							d_GPIO_Port, e_GPIO_Port, f_GPIO_Port, g_GPIO_Port};
+    uint16_t pins[7] = {a_Pin,b_Pin,c_Pin,d_Pin,e_Pin,f_Pin,g_Pin};
 
-    HAL_GPIO_WritePin(a_GPIO_Port, a_Pin, !(code >> 0) & 0x01);
-    HAL_GPIO_WritePin(b_GPIO_Port, b_Pin, !(code >> 1) & 0x01);
-    HAL_GPIO_WritePin(c_GPIO_Port, c_Pin, !(code >> 2) & 0x01);
-    HAL_GPIO_WritePin(d_GPIO_Port, d_Pin, !(code >> 3) & 0x01);
-    HAL_GPIO_WritePin(e_GPIO_Port, e_Pin, !(code >> 4) & 0x01);
-    HAL_GPIO_WritePin(f_GPIO_Port, f_Pin, !(code >> 5) & 0x01);
-    HAL_GPIO_WritePin(g_GPIO_Port, g_Pin, !(code >> 6) & 0x01);
+    if (num < 0 || num > 9) return;
+    for (int i=0; i<7; i++) {
+        HAL_GPIO_WritePin(ports[i], pins[i], segmentMap[num][i] ? GPIO_PIN_SET : GPIO_PIN_RESET);
+    }
 }
 
 // Mảng các chân EN
@@ -48,22 +48,4 @@ void scan7SEG() {
 	HAL_GPIO_WritePin(EN_PORT[scan_index], EN_PIN[scan_index], GPIO_PIN_RESET);
 	scan_index = (scan_index + 1) % 4;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 

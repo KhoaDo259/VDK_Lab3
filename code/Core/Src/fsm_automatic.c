@@ -13,13 +13,13 @@
 #define STATE_G1R2  3 		// NS Xanh, EW Đỏ
 #define STATE_Y1R2  4 		// NS Vàng, EW Đỏ
 
-static int auto_traffic_status = INIT;
-static int time_counter_1 = 0;
-static int time_counter_2 = 0;
+static int auto_traffic_status = STATE_R1G2;
+static int time_counter_1 = 5;
+static int time_counter_2 = 3;
 
 void fsm_automatic_run() {
 	if (timer1_flag == 1) {
-		timer1_flag = 0; // Reset cờ ngay lập tức
+		timer1_flag = 0; 	// Reset cờ ngay lập tức
 
 		time_counter_1--;
 		time_counter_2--;
@@ -77,8 +77,8 @@ void fsm_automatic_run() {
 	int t1 = (time_counter_1 > 0) ? time_counter_1 : 0;
 	int t2 = (time_counter_2 > 0) ? time_counter_2 : 0;
 
-	seven_seg_buffer[0] = t1 / 10;
-	seven_seg_buffer[1] = t1 % 10;
-	seven_seg_buffer[2] = t2 / 10;
+	seven_seg_buffer[0] = t1 % 10;
+	seven_seg_buffer[2] = t1 % 10;
+	seven_seg_buffer[1] = t2 % 10;
 	seven_seg_buffer[3] = t2 % 10;
 }

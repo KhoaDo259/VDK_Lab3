@@ -45,7 +45,7 @@
 TIM_HandleTypeDef htim2;
 
 /* USER CODE BEGIN PV */
-static int counter7seg = 50;
+static int counter7seg = 10;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -97,8 +97,8 @@ int main(void)
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
 
-  setTimer1(1000);
-  setTimer2(250);
+  setTimer1(100);
+  setTimer2(25);
 
   while (1)
   {
@@ -250,7 +250,7 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim) {
 
 	counter7seg--;
 	if (counter7seg <= 0) {
-		counter7seg = 50;
+		counter7seg = 10;
 		scan7SEG();
 	}
 }

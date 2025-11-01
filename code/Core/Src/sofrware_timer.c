@@ -22,12 +22,12 @@ void setTimer1(int duration) {
 }
 
 void setTimer2(int duration) {
-    timer2_counter = duration / TICK;
+    timer2_counter = duration/TICK;
     timer2_flag = 0;
 }
 
 void setTimer3(int duration) {
-    timer3_counter = duration / TICK;
+    timer3_counter = duration/TICK;
     timer3_flag = 0;
 }
 
