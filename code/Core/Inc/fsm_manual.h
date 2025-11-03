@@ -10,6 +10,9 @@
 
 #include "global.h"
 
-void fsm_manual_run(int mode, int* temp_value);
+#define MANUAL_G1R2		1
+#define MANUAL_R1G2		2
+
+void fsm_manual_run();
 
 #endif /* INC_FSM_MANUAL_H_ */

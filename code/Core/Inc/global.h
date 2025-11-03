@@ -18,6 +18,9 @@
 #define MODE_MODIFY_RED     2
 #define MODE_MODIFY_YELLOW  3
 #define MODE_MODIFY_GREEN   4
+#define MODE_MANUAL			5
+
+extern int system_mode;
 
 extern int time_duration_red;
 extern int time_duration_yellow;

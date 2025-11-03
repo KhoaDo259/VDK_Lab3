@@ -6,43 +6,45 @@
  */
 
 #include "fsm_manual.h"
+#include "global.h"
 
-void fsm_manual_run(int mode, int* temp_value) {
+static int manual_state = MANUAL_G1R2;
+
+void fsm_manual_run() {
+	if (system_mode != MODE_MANUAL) return;
+
 	// Xử lý Nút 2
 	if (isButton2Pressed()) {
-		(*temp_value)++;
-		if (*temp_value > 9) {
-			*temp_value = 1;
+		if (manual_state == MANUAL_R1G2) {
+			manual_state = MANUAL_G1R2;
 		}
+		else {
+			manual_state = MANUAL_R1G2;
+		}
+	}
+
+	switch (manual_state) {
+	case MANUAL_G1R2:
+		setLight_Road1(2);
+		setLight_Road2(0);
+		break;
+	case MANUAL_R1G2:
+		setLight_Road1(0);
+		setLight_Road2(2);
+		break;
+	default:
+		manual_state = MANUAL_G1R2;
+		break;
 	}
 
 	// Xử lý nháy LED
 	if (timer2_flag == 1) {
-		if (mode == MODE_MODIFY_RED) {
-			toggleAllRedLEDs();
-		} else if (mode == MODE_MODIFY_YELLOW) {
-			toggleAllYellowLEDs();
-		} else if (mode == MODE_MODIFY_GREEN) {
-			toggleAllGreenLEDs();
-		}
+		toggleAllYellowLEDs();
 		setTimer2(250);
 	}
 
-	// Hiển thị 7-seg
-	if (mode == MODE_MODIFY_RED) {
-		seven_seg_buffer[0] = 2;
-		seven_seg_buffer[2] = 2; // "02"
-		seven_seg_buffer[1] = (*temp_value);
-		seven_seg_buffer[3] = (*temp_value);
-	} else if (mode == MODE_MODIFY_YELLOW) {
-		seven_seg_buffer[0] = 3;
-		seven_seg_buffer[2] = 3; // "03"
-		seven_seg_buffer[1] = (*temp_value);
-		seven_seg_buffer[3] = (*temp_value);
-	} else if (mode == MODE_MODIFY_GREEN) {
-		seven_seg_buffer[0] = 4;
-		seven_seg_buffer[2] = 4; // "04"
-		seven_seg_buffer[1] = (*temp_value);
-		seven_seg_buffer[3] = (*temp_value);
-	}
+	seven_seg_buffer[0] = 5;
+	seven_seg_buffer[2] = 5; // "02"
+	seven_seg_buffer[1] = manual_state;
+	seven_seg_buffer[3] = manual_state;
 }

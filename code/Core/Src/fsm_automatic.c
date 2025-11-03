@@ -6,6 +6,7 @@
  */
 
 #include "fsm_automatic.h"
+#include "global.h"
 
 #define INIT        0
 #define STATE_R1G2  1 		// NS Đỏ, EW Xanh
@@ -18,6 +19,8 @@ static int time_counter_1 = 5;
 static int time_counter_2 = 3;
 
 void fsm_automatic_run() {
+	if (system_mode != MODE_NORMAL) return;
+
 	if (timer1_flag == 1) {
 		timer1_flag = 0; 	// Reset cờ ngay lập tức
 

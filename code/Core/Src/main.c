@@ -24,7 +24,10 @@
 /* USER CODE BEGIN Includes */
 #include "software_timer.h"
 #include "button.h"
+#include "global.h"
 #include "fsm_config.h"
+#include "fsm_automatic.h"
+#include "fsm_manual.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -102,7 +105,10 @@ int main(void)
 
   while (1)
   {
-	  fsm_system_run();
+	  system_mode_update();
+	  fsm_automatic_run();
+	  fsm_config_run();
+	  fsm_manual_run();
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */

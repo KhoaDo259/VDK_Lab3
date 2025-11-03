@@ -7,6 +7,8 @@
 
 #include "global.h"
 
+int system_mode = MODE_NORMAL;
+
 int time_duration_red = 5;
 int time_duration_yellow = 2;
 int time_duration_green = 3;
